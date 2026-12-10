@@ -38,6 +38,12 @@ jobs:
           forge build src --sizes
         id: build
 
+      - name: Build FlashLoanAdapter artifact
+        run: |
+          cd lib/ks-zap-aggregation-public-sc
+          forge build src/adapters/flashloan/FlashLoanAdapter.sol
+        id: build-flash-loan-adapter
+
       - name: Run tests
         run: forge test --nmt "testMockActionExecuteSuccessP256|testMockActionExecuteSuccessWebAuthn" --nmp "test/prod/**"
         id: test

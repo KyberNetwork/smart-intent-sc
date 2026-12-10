@@ -9,3 +9,7 @@
 	path = lib/ks-common-sc-script
 	url = https://github.com/KyberNetwork/ks-common-sc
 	tag = v2.8.0
+[submodule "lib/ks-zap-aggregation-public-sc"]
+	path = lib/ks-zap-aggregation-public-sc
+	url = https://github.com/KyberNetwork/ks-zap-aggregation-public-sc
+	branch = hub-v2
