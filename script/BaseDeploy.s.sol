@@ -86,4 +86,20 @@ abstract contract BaseDeployScript is BaseScript {
 
     revert(string.concat('Unsupported parameter source: ', paramSources[0]));
   }
+
+  /// @dev Predicts the CREATE3 address that `_createXDeploy` gives `salt` for the current caller.
+  /// The salt derivation mirrors `_createXDeploy` in `ks-common-sc-script`.
+  function _predictCreateX(bytes32 _salt) internal returns (address) {
+    address createXDeployer = _createXDeployer();
+    (, address deployer,) = vm.readCallers();
+
+    bytes32 createXSalt;
+    assembly ('memory-safe') {
+      createXSalt := or(shl(96, deployer), and(sub(shl(88, 1), 1), _salt))
+    }
+
+    bytes32 guardedSalt =
+      keccak256(abi.encodePacked(bytes32(uint256(uint160(deployer))), createXSalt));
+    return ICreateX(createXDeployer).computeCreate3Address(guardedSalt, createXDeployer);
+  }
 }

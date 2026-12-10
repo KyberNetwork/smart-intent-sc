@@ -5,3 +5,5 @@ pull-oracle-consumer/=lib/pull-oracle-consumer/
 ks-common-sc-script/=lib/ks-common-sc-script/
 src/interfaces/ICREATE3Factory.sol=lib/ks-common-sc-script/src/interfaces/ICREATE3Factory.sol
 src/interfaces/ICreateX.sol=lib/ks-common-sc-script/src/interfaces/ICreateX.sol
+ks-zap-aggregation-public-sc/=lib/ks-zap-aggregation-public-sc/
+ks-allowance-hub/=lib/ks-zap-aggregation-public-sc/lib/ks-allowance-hub/

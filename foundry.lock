@@ -11,6 +11,12 @@
       "rev": "e78ef456d625788f048c4d69b21609e396dc9072"
     }
   },
+  "lib/ks-zap-aggregation-public-sc": {
+    "branch": {
+      "name": "hub-v2",
+      "rev": "295febe48864b27d4b753f7804f9b13cff079b62"
+    }
+  },
   "lib/pull-oracle-consumer": {
     "rev": "a8f5b14036ed05f25dcebb81546bac600e138a34"
   }
